@@ -1,4 +1,4 @@
-# Plasma Bigscreen Suite
+# Living Room Suite
 
 **An independent, modular ecosystem for a Linux-powered living room.**
 
@@ -8,7 +8,10 @@ Inspired by the cohesive experience of Apple TV, built around [KDE Plasma Bigscr
 
 [Get started](#getting-started) · [Projects](#the-projects) · [Architecture](#how-it-fits-together) · [Testing](#testing-and-quality) · [Roadmap](#roadmap) · [Contributing](#community-and-contributing)
 
-> **Early-stage community project.** This is an independent effort, not an official KDE project or a replacement for Plasma Bigscreen. It is still under active development. The idea is to make useful components available to the community, with no expectation that KDE or its contributors adopt, support or maintain them.
+> **Early-stage, independent community project (not affiliated with or endorsed by KDE).** This is an independent effort, not an official KDE project or a replacement for Plasma Bigscreen. It is still under active development. The idea is to make useful components available to the community, with no expectation that KDE or its contributors adopt, support or maintain them.
+
+
+**Naming transition:** Living Room Suite is the independent project name. The service names in the repository tables describe the intended public branding; existing GitHub URLs, package and command names, settings labels and installed services still use their original identifiers until a coordinated migration is completed. KDE Plasma Bigscreen remains the upstream platform, not the name of this project.
 
 ## Why this exists
 
@@ -32,13 +35,13 @@ The inspiration is Apple TV's consistency and simplicity, not an attempt to repr
 
 | Repository | What it does | Why it is useful |
 | --- | --- | --- |
-| [**Plasma Bigscreen Suite**](https://github.com/Plasma-Bigscreen-Suite/plasma-bigscreen-suite) | Umbrella repository containing the installer, tested release matrix, interface contracts, diagnostics and shared test kit. | Gives users one entry point and developers a common interoperability standard. |
-| [**Bigscreen Bridge**](https://github.com/Plasma-Bigscreen-Suite/bigscreen-bridge) | TV-side gateway for application launching, window tracking, typed deep links, playback control, media interruptions, discovery and authenticated Home Assistant communication. | Makes separate applications behave more like parts of one television system. |
-| [**Bigscreen Remote**](https://github.com/Plasma-Bigscreen-Suite/bigscreen-remote) | Input daemon for USB air remotes, programmable buttons, application-aware mappings and HDMI-CEC control with compatible hardware. | Lets a single physical remote control apps, television volume, input switching and wake behavior. |
-| [**Plasma Glance**](https://github.com/Plasma-Bigscreen-Suite/plasma-glance) | Overlay and fullscreen experience service for notifications, camera feeds, images, video and controls. | Makes information available without always leaving the app currently on screen. |
-| [**Plasma Ambient**](https://github.com/Plasma-Bigscreen-Suite/plasma-ambient) | Idle-aware screensaver and photo frame with scenic photography, Immich integration, moving clock and music information. | Turns an idle TV into a useful display and reduces the need for static screen elements. |
-| [**Plasma Assist**](https://github.com/Plasma-Bigscreen-Suite/plasma-assist) | Home Assistant Assist-powered voice assistant with button or wake-word activation, captions, spoken replies and visual feedback. | Enables hands-free or remote-triggered smart-home interaction from the television. |
-| [**HA Bigscreen Bridge**](https://github.com/Plasma-Bigscreen-Suite/ha-bigscreen-bridge) | HACS-distributed Home Assistant integration for the TV-side bridge. | Adds native entities, media browsing, supported controls, status and smart-home automation opportunities. |
+| [**Living Room Suite**](https://github.com/Plasma-Bigscreen-Suite/plasma-bigscreen-suite) | Umbrella repository containing the installer, tested release matrix, interface contracts, diagnostics and shared test kit. | Gives users one entry point and developers a common interoperability standard. |
+| [**Living Room Bridge**](https://github.com/Plasma-Bigscreen-Suite/bigscreen-bridge) | TV-side gateway for application launching, window tracking, typed deep links, playback control, media interruptions, discovery and authenticated Home Assistant communication. | Makes separate applications behave more like parts of one television system. |
+| [**Living Room Remote**](https://github.com/Plasma-Bigscreen-Suite/bigscreen-remote) | Input daemon for USB air remotes, programmable buttons, application-aware mappings and HDMI-CEC control with compatible hardware. | Lets a single physical remote control apps, television volume, input switching and wake behavior. |
+| [**Living Room Glance**](https://github.com/Plasma-Bigscreen-Suite/plasma-glance) | Overlay and fullscreen experience service for notifications, camera feeds, images, video and controls. | Makes information available without always leaving the app currently on screen. |
+| [**Living Room Ambient**](https://github.com/Plasma-Bigscreen-Suite/plasma-ambient) | Idle-aware screensaver and photo frame with scenic photography, Immich integration, moving clock and music information. | Turns an idle TV into a useful display and reduces the need for static screen elements. |
+| [**Living Room Assist**](https://github.com/Plasma-Bigscreen-Suite/plasma-assist) | Home Assistant Assist-powered voice assistant with button or wake-word activation, captions, spoken replies and visual feedback. | Enables hands-free or remote-triggered smart-home interaction from the television. |
+| [**Living Room Bridge for Home Assistant**](https://github.com/Plasma-Bigscreen-Suite/ha-bigscreen-bridge) | HACS-distributed Home Assistant integration for the TV-side bridge. | Adds native entities, media browsing, supported controls, status and smart-home automation opportunities. |
 
 ### Media applications
 
@@ -155,7 +158,7 @@ bigscreen-suite doctor    # known issues and suggested fixes
 bigscreen-suite update    # request updates from installed components
 ```
 
-Open the individual settings applications to configure Remote, Glance, Ambient and Assist. If you use Home Assistant, install [HA Bigscreen Bridge](https://github.com/Plasma-Bigscreen-Suite/ha-bigscreen-bridge) through HACS and follow its discovery/pairing instructions. Set up Assist with `plasma-assist setup` and a compatible Home Assistant voice pipeline. Couchside and Immich also have their own configuration requirements.
+Open the individual settings applications to configure Remote, Glance, Ambient and Assist. If you use Home Assistant, install [Living Room Bridge for Home Assistant](https://github.com/Plasma-Bigscreen-Suite/ha-bigscreen-bridge) through HACS and follow its discovery/pairing instructions. Set up Assist with `plasma-assist setup` and a compatible Home Assistant voice pipeline. Couchside and Immich also have their own configuration requirements.
 
 **Remote warning:** Bigscreen Remote's documented installation disables Bigscreen's existing input handler to free the CEC adapter; this means built-in gamepad support is lost until the daemon is uninstalled. Review its [README](https://github.com/Plasma-Bigscreen-Suite/bigscreen-remote) before installing if you use a controller. Couchside currently documents x86_64 release support. VacuumTube requires a compatible system-wide Flathub installation for its bridge build.
 
@@ -199,12 +202,12 @@ The following summarizes existing test directories and named test areas, not a c
 | Project | Representative component and integration test areas |
 | --- | --- |
 | [Suite](https://github.com/Plasma-Bigscreen-Suite/plasma-bigscreen-suite/tree/main/tests) | CLI, installer, fetch verification, diagnostics, self-updater, private buses, fake peers, contract checks; cross-repository scenarios for Ambient, Assist, Glance, Remote, cameras and interruptions. |
-| [Bigscreen Bridge](https://github.com/Plasma-Bigscreen-Suite/bigscreen-bridge/tree/main/tests) | Application hooks, deep links, window/focus behavior, D-Bus edges, interruptions, diagnostics, installer, lighting and refusal paths. |
-| [Bigscreen Remote](https://github.com/Plasma-Bigscreen-Suite/bigscreen-remote/tree/main/tests) | Input devices, CEC client, routing, KWin, sleep/wake, daemon, installer, D-Bus and real-bus tests. |
-| [Plasma Glance](https://github.com/Plasma-Bigscreen-Suite/plasma-glance/tree/main/tests) | Camera, picture and video providers, HTTP fetch, overlays, rendering, controls, D-Bus, settings and updates. |
-| [Plasma Ambient](https://github.com/Plasma-Bigscreen-Suite/plasma-ambient/tree/main/tests) | Idle and lock watchers, playback inhibition, Immich, HTTP, image cache, slideshow, D-Bus, settings and update paths. |
-| [Plasma Assist](https://github.com/Plasma-Bigscreen-Suite/plasma-assist/tree/main/tests) | Recognition, PipeWire, Home Assistant, MPRIS, D-Bus, systemd, installation and updates; separate native [overlay tests](https://github.com/Plasma-Bigscreen-Suite/plasma-assist/tree/main/overlay/tests) cover views, clients and process/service integration. |
-| [HA Bigscreen Bridge](https://github.com/Plasma-Bigscreen-Suite/ha-bigscreen-bridge/tree/main/tests) | Pairing/config flows, bridge communication, coordinator, camera selection, media players, lighting, status and update entities. |
+| [Living Room Bridge](https://github.com/Plasma-Bigscreen-Suite/bigscreen-bridge/tree/main/tests) | Application hooks, deep links, window/focus behavior, D-Bus edges, interruptions, diagnostics, installer, lighting and refusal paths. |
+| [Living Room Remote](https://github.com/Plasma-Bigscreen-Suite/bigscreen-remote/tree/main/tests) | Input devices, CEC client, routing, KWin, sleep/wake, daemon, installer, D-Bus and real-bus tests. |
+| [Living Room Glance](https://github.com/Plasma-Bigscreen-Suite/plasma-glance/tree/main/tests) | Camera, picture and video providers, HTTP fetch, overlays, rendering, controls, D-Bus, settings and updates. |
+| [Living Room Ambient](https://github.com/Plasma-Bigscreen-Suite/plasma-ambient/tree/main/tests) | Idle and lock watchers, playback inhibition, Immich, HTTP, image cache, slideshow, D-Bus, settings and update paths. |
+| [Living Room Assist](https://github.com/Plasma-Bigscreen-Suite/plasma-assist/tree/main/tests) | Recognition, PipeWire, Home Assistant, MPRIS, D-Bus, systemd, installation and updates; separate native [overlay tests](https://github.com/Plasma-Bigscreen-Suite/plasma-assist/tree/main/overlay/tests) cover views, clients and process/service integration. |
+| [Living Room Bridge for Home Assistant](https://github.com/Plasma-Bigscreen-Suite/ha-bigscreen-bridge/tree/main/tests) | Pairing/config flows, bridge communication, coordinator, camera selection, media players, lighting, status and update entities. |
 | [Stremio TV](https://github.com/Plasma-Bigscreen-Suite/stremio-tv/tree/main/test) | Web application shell, first start, screens, add-ons, streams, settings, playback and native integration; [native tests](https://github.com/Plasma-Bigscreen-Suite/stremio-tv/tree/main/native/tests) include libmpv, bridge control and Home Assistant-related paths. |
 | [Couchside](https://github.com/Plasma-Bigscreen-Suite/couchside/tree/main/tests) | QML views, lyrics, guest/admin servers, bridge UI, playback controls, application flows, session bus, Flatpak and shell integration. |
 | [VacuumTube](https://github.com/Plasma-Bigscreen-Suite/VacuumTube/tree/main/test) | Electron/socket bridge, runtime, navigation, release packaging, installation and updater; bridge round-trip and release/update integration. |
